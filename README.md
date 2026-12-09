@@ -27,6 +27,9 @@ sniffowireless web interface: the same colours, panels, device-type colours and 
 2. In the app: open the **Sensor** page, then tap **Paste from clipboard**: the server address and token
    are taken from the command. Choose what to send and press **Start**.
 
+The server address and token stay on the phone: Android's backup and the transfer to a new phone leave them out, so on
+a new phone you paste them again. Use an `https` server address, so the token is not sent unencrypted.
+
 The phone then works like one of sniffowireless's remote sensors:
 
 * **Same observations:** Wi-Fi frames, Bluetooth adverts and inquiry answers, and Zigbee frames are turned into
