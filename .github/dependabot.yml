@@ -1,0 +1,12 @@
+# The release workflow pins each action to a commit; this proposes the updates once a week, and those of the Gradle
+# dependencies, as pull requests to review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
