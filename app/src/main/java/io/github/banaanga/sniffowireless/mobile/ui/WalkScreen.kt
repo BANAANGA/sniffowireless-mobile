@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -56,6 +57,7 @@ import java.util.Date
 @Composable
 fun WalkScreen(vm: MainViewModel, onBack: () -> Unit) {
     val hub = vm.hub
+    val running by hub.sensorRunning.collectAsStateWithLifecycle()
     val client = remember { Walk.Client({ hub.settings.target }) }
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf<Walk.State?>(null) }
@@ -118,7 +120,7 @@ fun WalkScreen(vm: MainViewModel, onBack: () -> Unit) {
         note?.let { StatusLine(it, Tone.ON) }
         val s = state ?: run { Hint("Loading…"); return@Column }
         val v = s.survey
-        if (!hub.sensorRunning.value) StatusLine("The sensor is off: start it, or the survey gets no readings from this phone.", Tone.WARN)
+        if (!running) StatusLine("The sensor is off: start it, or the survey gets no readings from this phone.", Tone.WARN)
 
         if (v != null) {
             Panel(title = v.name + if (v.open) "" else " · finished") {
