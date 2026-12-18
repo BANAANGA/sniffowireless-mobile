@@ -273,7 +273,7 @@ fun Check(label: String, checked: Boolean, onChange: (Boolean) -> Unit, enabled:
     val p = Sniffo.c
     val box = RoundedCornerShape(3.dp)
     Row(
-        Modifier.alpha(if (enabled) 1f else 0.5f).clip(Radius).toggleable(checked, enabled, Role.Checkbox, onChange)
+        Modifier.alpha(if (enabled) 1f else 0.5f).clip(Radius).toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onChange)
             .padding(horizontal = 2.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

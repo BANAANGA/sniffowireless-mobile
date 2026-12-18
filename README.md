@@ -290,7 +290,7 @@ copies can't be updated.
 
 ## Build and install
 
-You need JDK 17 and the Android SDK (platform 35). The Gradle wrapper is included. To run the unit tests:
+You need JDK 17 and the Android SDK (platform 37.1; Gradle downloads it when its licence is accepted). The Gradle wrapper is included. To run the unit tests:
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -302,7 +302,7 @@ Emulators have no USB host, so debug builds can list a simulated Zigbee dongle (
 adb shell am start -n io.github.banaanga.sniffowireless.mobile.debug/io.github.banaanga.sniffowireless.mobile.MainActivity --es simulate_zigbee ezsp
 ```
 
-**Android Studio:** open the project folder and press Run.
+**Android Studio:** open the project folder and press Run. It needs a version that supports the Android Gradle plugin 9.5.
 
 **Command line:**
 
