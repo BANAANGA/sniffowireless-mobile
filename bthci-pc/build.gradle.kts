@@ -15,7 +15,7 @@ kotlin {
 
 dependencies {
     implementation(project(":bthci"))
-    implementation("net.java.dev.jna:jna:5.15.0")
+    implementation("net.java.dev.jna:jna:5.19.1")
 }
 
 application {
